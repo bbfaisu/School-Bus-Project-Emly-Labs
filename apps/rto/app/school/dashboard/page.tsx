@@ -254,7 +254,7 @@ export default function SchoolDashboard() {
               </div>
               <div style={styles.statCard}>
                 <h3 style={styles.statLabel}>Violations Warning</h3>
-                <p style={[styles.statVal, { color: '#ef4444' }]}>
+                <p style={{ ...styles.statVal, color: '#ef4444' }}>
                   {violations.filter((v) => v.severity === 'critical' || v.severity === 'warning').length} Logged
                 </p>
               </div>

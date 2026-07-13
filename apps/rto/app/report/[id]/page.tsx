@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { fetchRto } from '../../lib/api';
+import { fetchRto } from '../../../lib/api';
 
 const TOKEN = process.env.RTO_TOKEN || '';
 
