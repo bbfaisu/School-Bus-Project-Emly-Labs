@@ -1,0 +1,57 @@
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +7ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCommonModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAdminModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDriverModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mRideModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mReportsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mParentModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/auth}:[39m[38;5;3m +5ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/register, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/login, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/me, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminController {/api/admin}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/schools, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/schools, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/vehicles, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/vehicles, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/drivers, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/assignments, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/routes, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/routes, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/routes/:id/promote, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/routes/:id/stops, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/routes/:id/stops, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSchoolsPublicController {/api/schools}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/search, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/schools/:id/config, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mDriverController {/api/driver}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/driver/vehicle, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mRideController {/api/trips}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trips, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trips/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trips/:id/checklist, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trips/:id/start, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trips/:id/complete, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trips/:id/ping, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trips/:id/violations, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trips/:id/stops/:stopId/absent, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mReportsController {/api/reports}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reports/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reports/violations/recent, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reports, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/reports/:id/pdf, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mParentController {/api}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/vehicles/search, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/vehicles/:id/active-trip, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/vehicles/:id/stops, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/trips/:id/eta, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/complaints, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18180  - [39m13/07/2026, 4:35:44 pm [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +13ms[39m
+SafeBus API listening on :3000
+[33m[Nest] 18180  - [39m13/07/2026, 4:35:48 pm [33m   WARN[39m [38;5;3m[AiService] [39m[33mAI service unavailable, using local fallback: ai 500[39m
+[33m[Nest] 18180  - [39m13/07/2026, 4:46:32 pm [33m   WARN[39m [38;5;3m[AiService] [39m[33mAI service unavailable, using local fallback: ai 500[39m
+[33m[Nest] 18180  - [39m13/07/2026, 4:46:32 pm [33m   WARN[39m [38;5;3m[AiService] [39m[33mAI service unavailable, using local fallback: ai 500[39m
+[33m[Nest] 18180  - [39m13/07/2026, 4:46:32 pm [33m   WARN[39m [38;5;3m[AiService] [39m[33mAI service unavailable, using local fallback: ai 500[39m

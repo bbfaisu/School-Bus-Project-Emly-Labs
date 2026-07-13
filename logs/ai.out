@@ -1,0 +1,7 @@
+INFO:     127.0.0.1:61999 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62005 - "POST /analyze/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62005 - "POST /analyze/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62005 - "POST /analyze/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62562 - "POST /analyze/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57902 - "POST /analyze/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52490 - "POST /analyze/ping HTTP/1.1" 200 OK

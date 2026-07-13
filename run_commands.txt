@@ -1,0 +1,54 @@
+# ==============================================================================
+# SAFEBUS GLOBAL - RUNTIME COMMANDS REFERENCE
+# ==============================================================================
+# This file contains the exact commands, including directories to cd into, 
+# required to run the SafeBus project.
+# ==============================================================================
+
+# --- STEP 1: START DATABASE & REDIS CONTAINERS ---
+# Open a terminal and run the following commands to start the docker infrastructure.
+cd "C:\Users\bbfai\Desktop\School Bus Project Emly Labs"
+docker compose -f infra/docker-compose.yml up -d
+
+
+# --- STEP 2: INSTALL MONOREPO NODE_MODULES ---
+# Install the workspace dependencies for all apps/services.
+cd "C:\Users\bbfai\Desktop\School Bus Project Emly Labs"
+pnpm install
+
+
+# --- STEP 3: SEED DEMO USERS AND ROUTES ---
+# Populate the database with test driver, parent, and admin login accounts.
+cd "C:\Users\bbfai\Desktop\School Bus Project Emly Labs\services\api"
+pnpm seed
+
+
+# --- STEP 4 (OPTION A): RUN ALL DEV SERVERS IN PARALLEL (RECOMMENDED) ---
+# Start the API, Realtime WebSockets, AI server, RTO Web App, and the unified Mobile App all at once.
+cd "C:\Users\bbfai\Desktop\School Bus Project Emly Labs"
+pnpm dev
+
+
+# --- STEP 4 (OPTION B): RUN SERVICES INDIVIDUALLY IN SEPARATE TERMINALS ---
+# If you prefer to monitor specific logs or run processes individually, open 
+# separate terminal tabs/windows and execute:
+
+# Terminal 1: Core API Backend (NestJS)
+cd "C:\Users\bbfai\Desktop\School Bus Project Emly Labs\services\api"
+pnpm dev
+
+# Terminal 2: Realtime WebSocket Gateway (NestJS)
+cd "C:\Users\bbfai\Desktop\School Bus Project Emly Labs\services\realtime"
+pnpm dev
+
+# Terminal 3: AI Service (FastAPI Python)
+cd "C:\Users\bbfai\Desktop\School Bus Project Emly Labs\services\ai"
+pnpm dev
+
+# Terminal 4: RTO Management Web Portal (Next.js)
+cd "C:\Users\bbfai\Desktop\School Bus Project Emly Labs\apps\rto"
+pnpm dev
+
+# Terminal 5: Unified Mobile App (Expo / React Native - Driver & Parent)
+cd "C:\Users\bbfai\Desktop\School Bus Project Emly Labs\apps\mobile"
+pnpm dev

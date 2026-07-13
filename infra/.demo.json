@@ -1,0 +1,5 @@
+{
+  "driver": { "email": "driver@demo.com", "password": "driver123", "tenant_slug": "demo-kashmir" },
+  "admin": { "email": "admin@demo.com", "password": "admin123", "tenant_slug": "demo-kashmir" },
+  "parent": { "email": "parent@demo.com", "password": "parent123", "tenant_slug": "demo-kashmir" }
+}

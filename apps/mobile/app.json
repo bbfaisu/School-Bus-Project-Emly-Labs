@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "SafeBus Mobile",
+    "slug": "safebus-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "android": {
+      "package": "com.safebus.mobile",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "FOREGROUND_SERVICE"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.safebus.mobile",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "SafeBus needs location to share live bus position.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "SafeBus needs background location for trip tracking.",
+        "UIBackgroundModes": [
+          "location"
+        ]
+      }
+    },
+    "extra": {
+      "mapboxToken": "",
+      "eas": {
+        "projectId": "cd35c4b4-f7c0-41dd-bbfc-c94745f1dec0"
+      }
+    }
+  }
+}

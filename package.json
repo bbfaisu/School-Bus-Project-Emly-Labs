@@ -1,0 +1,19 @@
+{
+  "name": "safebus-global",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SafeBus Global - hardware-less multi-tenant school bus safety SaaS (vertical slice)",
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "up": "docker compose -f infra/docker-compose.yml up -d",
+    "down": "docker compose -f infra/docker-compose.yml down",
+    "ai:test": "pnpm --filter @safebus/ai test"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "ts-node": "^10.9.2"
+  }
+}
