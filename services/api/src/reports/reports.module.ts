@@ -85,6 +85,59 @@ export class ReportsController {
     return Math.max(0, 100 - bad * 8);
   }
 
+  @Get('analytics/summary')
+  async analyticsSummary(@Req() req: Request, @Query('days') days?: string) {
+    const u = role(req);
+    if (u.role !== 'admin') throw new ForbiddenException('admin only');
+    
+    const rangeDays = Number(days || 7);
+    
+    // 1. General counts
+    const general = await this.db.query(
+      `SELECT COUNT(DISTINCT t.id) as total_trips,
+              COUNT(DISTINCT t.vehicle_id) as active_buses,
+              (SELECT COUNT(*) FROM violations WHERE tenant_id=$1 AND ts >= NOW() - ($2::int * INTERVAL '1 day')) as total_violations
+         FROM trips t
+        WHERE t.tenant_id = $1 AND t.created_at >= NOW() - ($2::int * INTERVAL '1 day')`,
+      [u.tenant_id, rangeDays],
+    );
+
+    // 2. Violations type breakdown
+    const breakdown = await this.db.query(
+      `SELECT type, COUNT(*) as count
+         FROM violations
+        WHERE tenant_id = $1 AND ts >= NOW() - ($2::int * INTERVAL '1 day')
+        GROUP BY type`,
+      [u.tenant_id, rangeDays],
+    );
+
+    // 3. Driver Leaderboard (Violations count)
+    const leaderboard = await this.db.query(
+      `SELECT d.name as driver_name,
+              COUNT(DISTINCT t.id) as trips_count,
+              COUNT(v.id) as violations_count
+         FROM trips t
+         JOIN users d ON d.id = t.driver_id
+         LEFT JOIN violations v ON v.trip_id = t.id AND v.ts >= NOW() - ($2::int * INTERVAL '1 day')
+        WHERE t.tenant_id = $1 AND t.created_at >= NOW() - ($2::int * INTERVAL '1 day')
+        GROUP BY d.name
+        ORDER BY violations_count ASC, trips_count DESC
+        LIMIT 10`,
+      [u.tenant_id, rangeDays],
+    );
+
+    return {
+      range_days: rangeDays,
+      summary: {
+        total_trips: Number(general[0]?.total_trips || 0),
+        active_buses: Number(general[0]?.active_buses || 0),
+        total_violations: Number(general[0]?.total_violations || 0),
+      },
+      breakdown,
+      leaderboard,
+    };
+  }
+
   @Get(':id')
   async report(@Req() req: Request, @Param('id') id: string) {
     const u = role(req);

@@ -110,6 +110,13 @@ export const api = {
       headers: { authorization: `Bearer ${token}` },
     }),
 
+  addStop: (token: string, tripId: string, body: { name: string; lat: number; lng: number; radius_m?: number }) =>
+    req(`/trips/${tripId}/stops`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${token}` },
+      body: JSON.stringify(body),
+    }),
+
   complain: (token: string, body: { vehicle_id?: string; category?: string; description: string; media_urls?: string[] }) =>
     req('/complaints', {
       method: 'POST',

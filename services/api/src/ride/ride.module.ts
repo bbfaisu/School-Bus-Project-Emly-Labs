@@ -11,6 +11,7 @@ import {
   UseGuards,
   ForbiddenException,
   NotFoundException,
+  BadRequestException,
 } from '@nestjs/common';
 import { Request } from 'express';
 import { DbService } from '../common/db.service';
@@ -50,6 +51,13 @@ export class RideController {
   async create(@Req() req: Request, @Body() b: { vehicle_id: string; shift: 'morning' | 'afternoon' }) {
     const u = role(req);
     if (u.role !== 'driver' && u.role !== 'admin') throw new ForbiddenException('driver only');
+
+    // If a trip is already active for this bus, automatically complete it to allow restarting a fresh trip session
+    await this.db.query(
+      `UPDATE trips SET status='completed', completed_at=now() WHERE vehicle_id=$1 AND status IN ('idle', 'checklist', 'in_progress')`,
+      [b.vehicle_id],
+    );
+
     const def = await this.db.query<{ id: string }>(
       `SELECT id FROM routes WHERE vehicle_id=$1 AND is_default=true AND tenant_id=$2 LIMIT 1`,
       [b.vehicle_id, u.tenant_id],
@@ -190,6 +198,35 @@ export class RideController {
       });
     }
 
+    // Check if the bus is inside a stop geofence
+    let stopWait: { stop_name: string; wait_seconds: number } | null = null;
+    const closestStops = await this.db.query<{ id: string; name: string; radius_m: number; dist: number }>(
+      `SELECT s.id, s.name, s.radius_m, 
+              ST_Distance(s.location, ST_MakePoint($2, $3)::geography) AS dist
+         FROM stops s
+         JOIN trips t ON t.route_id = s.route_id
+        WHERE t.id = $1 AND s.skipped = false
+        ORDER BY dist ASC LIMIT 1`,
+      [id, b.lng, b.lat],
+    );
+    const closestStop = closestStops[0];
+    if (closestStop && closestStop.dist <= closestStop.radius_m) {
+      // Find the first ping in this trip that entered this stop's geofence
+      const entryPing = await this.db.query<{ min_ts: string }>(
+        `SELECT MIN(ts) AS min_ts
+           FROM gps_pings
+          WHERE trip_id = $1
+            AND ST_Distance(location, (SELECT location FROM stops WHERE id = $2)::geography) <= $3`,
+        [id, closestStop.id, closestStop.radius_m],
+      );
+      const entryTime = entryPing[0]?.min_ts ? new Date(entryPing[0].min_ts) : new Date();
+      const waitSeconds = Math.max(0, Math.round((new Date().getTime() - entryTime.getTime()) / 1000));
+      stopWait = {
+        stop_name: closestStop.name,
+        wait_seconds: waitSeconds,
+      };
+    }
+
     // Fan out live position to parents/admins.
     const busNum = (await this.db.query<{ bus_number: string }>(
       `SELECT bus_number FROM vehicles WHERE id=$1`, [t.vehicle_id],
@@ -198,9 +235,59 @@ export class RideController {
       trip_id: id, tenant_id: t.tenant_id, vehicle_id: t.vehicle_id, bus_number: busNum, lng: b.lng, lat: b.lat,
       speed_kmh: b.speed_kmh ?? 0, heading: b.heading ?? 0, battery_pct: b.battery_pct ?? 100,
       ts: b.ts ?? new Date().toISOString(),
+      stop_wait: stopWait,
     });
 
     return { ok: true, violations: violations.length };
+  }
+
+  @Post(':id/stops')
+  async addStop(
+    @Req() req: Request,
+    @Param('id') id: string,
+    @Body() b: { name: string; lat: number; lng: number; radius_m?: number },
+  ) {
+    const u = role(req);
+    await assertTripAccess(this.db, u, id);
+
+    const trip = (await this.db.query<{ route_id: string | null; tenant_id: string; vehicle_id: string }>(
+      `SELECT route_id, tenant_id, vehicle_id FROM trips WHERE id=$1`,
+      [id],
+    ))[0];
+    if (!trip) throw new NotFoundException('Trip not found');
+
+    let routeId = trip.route_id;
+    if (!routeId) {
+      // Create ad-hoc route if none exists
+      const newRoute = await this.db.query<{ id: string }>(
+        `INSERT INTO routes (tenant_id, vehicle_id, name, is_default)
+         VALUES ($1, $2, $3, false) RETURNING id`,
+        [trip.tenant_id, trip.vehicle_id, `Ad-hoc Route for Trip ${id.substring(0, 8)}`],
+      );
+      routeId = newRoute[0].id;
+      // Link route to trip
+      await this.db.query(`UPDATE trips SET route_id=$1 WHERE id=$2`, [routeId, id]);
+    }
+
+    // Get max order
+    const maxOrderRow = await this.db.query<{ max_order: number }>(
+      `SELECT COALESCE(MAX("order"), 0) as max_order FROM stops WHERE route_id=$1`,
+      [routeId],
+    );
+    const order = maxOrderRow[0].max_order + 1;
+    const radius = b.radius_m || 50;
+
+    const r = await this.db.query(
+      `INSERT INTO stops (tenant_id, route_id, name, "order", location, radius_m)
+       VALUES ($1, $2, $3, $4, ST_MakePoint($5, $6)::geography, $7)
+       RETURNING id, name, "order", radius_m, ST_X(location::geometry) as lng, ST_Y(location::geometry) as lat`,
+      [trip.tenant_id, routeId, b.name, order, b.lng, b.lat, radius],
+    );
+
+    // Broadcast update so map users reload stops
+    await this.redis.publish(id, 'stops:updated', { trip_id: id });
+
+    return r[0];
   }
 
   @Get(':id/violations')

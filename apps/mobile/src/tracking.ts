@@ -75,7 +75,7 @@ export async function startTracking(token: string, tripId: string, onAlert?: (a:
   Gyroscope.setUpdateInterval(500);
 
   watchSub = await Location.watchPositionAsync(
-    { accuracy: Location.Accuracy.High, timeInterval: 5000, distanceInterval: 0 },
+    { accuracy: Location.Accuracy.High, timeInterval: 2000, distanceInterval: 1 },
     (pos) => {
       const { latitude: lat, longitude: lng, speed, heading } = pos.coords;
       const payload = {

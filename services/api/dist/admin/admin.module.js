@@ -125,6 +125,16 @@ let AdminController = class AdminController {
         WHERE a.tenant_id = $1 AND a.active = true
         ORDER BY a.created_at DESC`, [u.tenant_id]);
     }
+    async listActiveTrips(req) {
+        const u = adminOnly(req);
+        return this.db.query(`SELECT t.id, t.status, t.shift, t.started_at,
+              v.bus_number, d.name as driver_name
+         FROM trips t
+         JOIN vehicles v ON v.id = t.vehicle_id
+         LEFT JOIN users d ON d.id = t.driver_id
+        WHERE t.tenant_id = $1 AND t.status = 'in_progress'
+        ORDER BY t.started_at DESC`, [u.tenant_id]);
+    }
 };
 exports.AdminController = AdminController;
 __decorate([
@@ -228,6 +238,13 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], AdminController.prototype, "listAssignments", null);
+__decorate([
+    (0, common_1.Get)('active-trips'),
+    __param(0, (0, common_1.Req)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], AdminController.prototype, "listActiveTrips", null);
 exports.AdminController = AdminController = __decorate([
     (0, common_1.Controller)('admin'),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),

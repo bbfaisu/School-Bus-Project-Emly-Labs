@@ -1,0 +1,55 @@
+# Render blueprint for SafeBus backend (API + Realtime + AI)
+# Data layer: Supabase Postgres (DATABASE_URL) + Upstash Redis (REDIS_URL)
+# Frontend (RTO web) deploys separately on Vercel.
+#
+# Deploy: push this repo to GitHub, then in Render "New" -> "Blueprint" -> select repo.
+# Set the `sync: false` env vars in the Render dashboard once (or create an
+# env group "safebus" with DATABASE_URL, REDIS_URL, JWT_SECRET and reference it).
+
+services:
+  - type: web
+    name: safebus-api
+    runtime: docker
+    dockerfilePath: ./services/api/Dockerfile
+    plan: starter
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 12h
+      - key: AI_SERVICE_URL
+        value: https://safebus-ai.onrender.com
+
+  - type: web
+    name: safebus-realtime
+    runtime: docker
+    dockerfilePath: ./services/realtime/Dockerfile
+    plan: starter
+    envVars:
+      - key: REDIS_URL
+        sync: false
+
+  - type: web
+    name: safebus-ai
+    runtime: docker
+    dockerfilePath: ./services/ai/Dockerfile
+    plan: starter
+
+  - type: web
+    name: safebus-rto
+    runtime: docker
+    dockerfilePath: ./services/rto/Dockerfile
+    plan: starter
+    envVars:
+      - key: API_URL
+        value: https://safebus-api.onrender.com/api
+      - key: NEXT_PUBLIC_API_URL
+        value: https://safebus-api.onrender.com/api
+      - key: NEXT_PUBLIC_SOCKET_URL
+        value: https://safebus-realtime.onrender.com
+      - key: NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+        sync: false

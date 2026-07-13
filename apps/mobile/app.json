@@ -28,6 +28,8 @@
       }
     },
     "extra": {
+      "apiUrl": "https://safebus-api.onrender.com/api",
+      "socketUrl": "https://safebus-realtime.onrender.com",
       "mapboxToken": "",
       "eas": {
         "projectId": "cd35c4b4-f7c0-41dd-bbfc-c94745f1dec0"

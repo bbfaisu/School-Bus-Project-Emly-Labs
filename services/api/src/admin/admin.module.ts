@@ -178,6 +178,21 @@ export class AdminController {
       [u.tenant_id],
     );
   }
+
+  @Get('active-trips')
+  async listActiveTrips(@Req() req: Request) {
+    const u = adminOnly(req);
+    return this.db.query(
+      `SELECT t.id, t.status, t.shift, t.started_at,
+              v.bus_number, d.name as driver_name
+         FROM trips t
+         JOIN vehicles v ON v.id = t.vehicle_id
+         LEFT JOIN users d ON d.id = t.driver_id
+        WHERE t.tenant_id = $1 AND t.status = 'in_progress'
+        ORDER BY t.started_at DESC`,
+      [u.tenant_id],
+    );
+  }
 }
 
 // Public school discovery (no auth) — used by apps at launch.
