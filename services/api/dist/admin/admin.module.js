@@ -110,6 +110,21 @@ let AdminController = class AdminController {
               ST_X(location::geometry) AS lng, ST_Y(location::geometry) AS lat
          FROM stops WHERE route_id=$1 ORDER BY "order"`, [id]);
     }
+    async listDrivers(req) {
+        const u = adminOnly(req);
+        return this.db.query(`SELECT id, name, email, phone, created_at FROM users WHERE tenant_id=$1 AND role='driver' ORDER BY name`, [u.tenant_id]);
+    }
+    async listAssignments(req) {
+        const u = adminOnly(req);
+        return this.db.query(`SELECT a.id, a.active, a.created_at,
+              d.name as driver_name, d.email as driver_email,
+              v.bus_number
+         FROM assignments a
+         JOIN users d ON d.id = a.driver_id
+         JOIN vehicles v ON v.id = a.vehicle_id
+        WHERE a.tenant_id = $1 AND a.active = true
+        ORDER BY a.created_at DESC`, [u.tenant_id]);
+    }
 };
 exports.AdminController = AdminController;
 __decorate([
@@ -199,6 +214,20 @@ __decorate([
     __metadata("design:paramtypes", [Object, String]),
     __metadata("design:returntype", Promise)
 ], AdminController.prototype, "listStops", null);
+__decorate([
+    (0, common_1.Get)('drivers'),
+    __param(0, (0, common_1.Req)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], AdminController.prototype, "listDrivers", null);
+__decorate([
+    (0, common_1.Get)('assignments'),
+    __param(0, (0, common_1.Req)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], AdminController.prototype, "listAssignments", null);
 exports.AdminController = AdminController = __decorate([
     (0, common_1.Controller)('admin'),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
